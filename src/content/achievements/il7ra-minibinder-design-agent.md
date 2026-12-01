@@ -48,7 +48,7 @@ type: article
 
 <div class="not-prose" style="margin:1.5rem 0;">
   <p style="margin:0 0 0.5rem;font-size:0.9375rem;font-weight:700;color:#0f172a;">表 1　固定热点验证阶段的核心判据与终止条件</p>
-  <table style="width:100%;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
+  <table style="width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
     <thead>
       <tr>
         <th style="text-align:left;padding:0.5rem 0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:20%;">评价维度</th>
@@ -91,7 +91,7 @@ type: article
 
 <div class="not-prose" style="margin:1.5rem 0;">
   <p style="margin:0 0 0.5rem;font-size:0.9375rem;font-weight:700;color:#0f172a;">表 2　靶点表面筛查与候选后评价关键定量参数</p>
-  <table style="width:100%;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
+  <table style="width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
     <thead>
       <tr>
         <th style="text-align:left;padding:0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:19%;">分析阶段</th>
