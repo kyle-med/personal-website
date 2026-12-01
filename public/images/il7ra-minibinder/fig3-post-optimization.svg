@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="810" viewBox="0 0 1510 810" role="img"><title>IL-7Rα 候选后优化与证据复核</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4A6070"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+<rect x="0" y="0" width="1510" height="810" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="49" y="61" fill="#1E2D38" font-size="43" font-weight="700" text-anchor="start">候选后优化与证据复核</text>
+<text x="51" y="104" fill="#54636E" font-size="24" font-weight="400" text-anchor="start">以 ESMFold2 排序分配计算，再用多模型和静态证据复核</text>
+<rect x="49" y="137" width="693" height="239" rx="16" fill="#F7F9FB" stroke="#C7D2DA" stroke-width="1.5"/>
+<rect x="768" y="137" width="693" height="239" rx="16" fill="#FAF8F5" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="70" y="177" fill="#2E5470" font-size="26" font-weight="700" text-anchor="start">通过 Stage C 的亲本</text>
+<text x="789" y="177" fill="#7D5A3B" font-size="26" font-weight="700" text-anchor="start">历史未通过的亲本</text>
+<rect x="70" y="202" width="294" height="130" rx="12" fill="#F2F6F9" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="217.0" y="236" fill="#2E5470" font-size="24" font-weight="700" text-anchor="middle">亲本评价与排名</text>
+<text x="217.0" y="267" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">常规检查游离态和表面</text>
+<text x="217.0" y="296" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">新版 MSA · 三种子</text>
+<rect x="404" y="202" width="314" height="130" rx="12" fill="#F2F6F9" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="561.0" y="236" fill="#2E5470" font-size="24" font-weight="700" text-anchor="middle">入选条件</text>
+<text x="561.0" y="267" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">有适用表面问题，或</text>
+<text x="561.0" y="296" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">任一指标进入通过亲本前 50</text>
+<rect x="789" y="202" width="292" height="130" rx="12" fill="#FAF6F1" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="935.0" y="236" fill="#7D5A3B" font-size="24" font-weight="700" text-anchor="middle">沿用已有三种子分数</text>
+<text x="935.0" y="267" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">新版齐全者用新版</text>
+<text x="935.0" y="296" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">其余使用历史旧 MSA</text>
+<rect x="1121" y="202" width="315" height="130" rx="12" fill="#FAF6F1" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="1278.5" y="236" fill="#7D5A3B" font-size="24" font-weight="700" text-anchor="middle">总体前 20 复核</text>
+<text x="1278.5" y="267" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">任一指标进入总体前 20</text>
+<text x="1278.5" y="296" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">复核原 Stage C 证据后选入</text>
+<polyline points="364.00,264.00 399.00,264.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1081.00,264.00 1116.00,264.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="561.00,332.00 561.00,352.00 668.00,352.00 668.00,411.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1278.00,332.00 1278.00,352.00 842.00,352.00 842.00,411.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="668.00,411.00 668.00,423.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="842.00,411.00 842.00,423.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="513" y="428" width="484" height="94" rx="12" fill="#F0F6F3" stroke="#9EB9B0" stroke-width="1.7"/>
+<text x="755.0" y="462" fill="#325E52" font-size="24" font-weight="700" text-anchor="middle">SolubleMPNN 表面重设计</text>
+<text x="755.0" y="493" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">保护界面与核心 · 排名入选亲本各生成两条变体</text>
+<polyline points="755.00,522.00 755.00,551.00 208.00,551.00 208.00,575.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="49" y="580" width="318" height="135" rx="12" fill="#F2F6F9" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="208.0" y="614" fill="#2E5470" font-size="24" font-weight="700" text-anchor="middle">变体 ESMFold2</text>
+<text x="208.0" y="645" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">1022 条靶标 MSA · 三种子</text>
+<text x="208.0" y="674" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">分别取 ipSAE_min / max 中位数</text>
+<rect x="411" y="580" width="322" height="135" rx="12" fill="#F5F7F9" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="572.0" y="614" fill="#1E2D38" font-size="24" font-weight="700" text-anchor="middle">对应前 20 门槛</text>
+<text x="572.0" y="645" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">通过亲本榜或总体榜</text>
+<text x="572.0" y="674" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">任一指标达标则晋级</text>
+<rect x="777" y="580" width="352" height="135" rx="12" fill="#F0F6F3" stroke="#9EB9B0" stroke-width="1.7"/>
+<text x="953.0" y="614" fill="#325E52" font-size="24" font-weight="700" text-anchor="middle">Stage C 证据复核</text>
+<text x="953.0" y="645" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">三模型九结构 + PyRosetta</text>
+<text x="953.0" y="674" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">冻结参考库新颖性</text>
+<rect x="1173" y="580" width="288" height="135" rx="12" fill="#F5F7F9" stroke="#C7D2DA" stroke-width="1.5"/>
+<text x="1317.0" y="614" fill="#1E2D38" font-size="24" font-weight="700" text-anchor="middle">记录后优化判定</text>
+<text x="1317.0" y="645" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">A 档保留</text>
+<text x="1317.0" y="674" fill="#54636E" font-size="19" font-weight="400" text-anchor="middle">后优化 B 档结束分支</text>
+<polyline points="367.00,649.00 406.00,649.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="733.00,649.00 772.00,649.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1129.00,649.00 1168.00,649.00" fill="none" stroke="#4A6070" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="52" y="762" fill="#54636E" font-size="20" font-weight="400" text-anchor="start">各榜分别使用 ipSAE_min 和 ipSAE_max 的三种子中位数。AF3 代表复合物用于静态评分。</text>
+</svg>

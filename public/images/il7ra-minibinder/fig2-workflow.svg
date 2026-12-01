@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img">
+  <title>先探索热点，再在固定热点上优化</title>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="8.5" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4B6170"/>
+    </marker>
+    <marker id="arr-sage" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="8.5" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#325E52"/>
+    </marker>
+    <marker id="arr-warm" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="8.5" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7D5A3B"/>
+    </marker>
+    <marker id="arr-rose" markerWidth="8" markerHeight="8" viewBox="0 0 10 10" refX="8.5" refY="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#824E4E"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1600" height="960" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="44" y="54" fill="#1E2D38" font-size="35" font-weight="700">先探索热点，再在固定热点上优化</text>
+  <text x="44" y="88" fill="#54636E" font-size="18">主干从左向右；浅灰蓝为常规与判定流程，淡暖色虚线为修复与换热点，淡青灰为锁定与通过，淡红双线为分支终止。</text>
+
+  <!-- ==================== LEFT PANEL: 探索阶段 ==================== -->
+  <rect x="44" y="112" width="676" height="648" rx="14" fill="#F8FAFB" stroke="#CCD6DE" stroke-width="1.5"/>
+  <text x="66" y="148" fill="#2E5470" font-size="22" font-weight="700">探索阶段</text>
+  <text x="698" y="146" fill="#6B7C88" font-size="16" text-anchor="end">尚未进入 stage C</text>
+  <text x="382" y="184" fill="#1E2D38" font-size="18" font-weight="700" text-anchor="middle">10 000 个初始 RFD4 seed  |  重复序列跳过，不补 seed</text>
+
+  <!-- L1: RFD4 生成候选 -->
+  <rect x="112" y="204" width="540" height="70" rx="10" fill="#F2F6F9" stroke="#5A7A91" stroke-width="1.7"/>
+  <text x="382" y="233" fill="#1E2D38" font-size="20" font-weight="700" text-anchor="middle">RFD4 生成候选</text>
+  <text x="382" y="258" fill="#54636E" font-size="15.5" text-anchor="middle">初始设计 / D 换热点后的重新生成</text>
+
+  <!-- L2: 仅运行 AF3 701 -->
+  <rect x="112" y="318" width="210" height="68" rx="10" fill="#FFFFFF" stroke="#6E8B9E" stroke-width="1.6"/>
+  <text x="217" y="346" fill="#1E2D38" font-size="18.5" font-weight="700" text-anchor="middle">仅运行 AF3 701</text>
+  <text x="217" y="371" fill="#54636E" font-size="15" text-anchor="middle">复合物 + 独立单体</text>
+
+  <!-- L3: 补齐 702、703 -->
+  <rect x="402" y="318" width="250" height="68" rx="10" fill="#FFFFFF" stroke="#6E8B9E" stroke-width="1.6"/>
+  <text x="527" y="346" fill="#1E2D38" font-size="18.5" font-weight="700" text-anchor="middle">补齐 702、703</text>
+  <text x="527" y="371" fill="#54636E" font-size="15" text-anchor="middle">保留 701 的结果</text>
+
+  <!-- L4: D · 换热点 (muted warm-ivory dashed) -->
+  <rect x="112" y="436" width="210" height="92" rx="10" fill="#FAF6F0" stroke="#99785A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="217" y="464" fill="#7D5A3B" font-size="18.5" font-weight="700" text-anchor="middle">D · 换热点</text>
+  <text x="217" y="489" fill="#54636E" font-size="14.5" text-anchor="middle">同 site、同实际生成 seed</text>
+  <text x="217" y="511" fill="#54636E" font-size="14.5" text-anchor="middle">选择未试合法组合</text>
+
+  <!-- L5: 三 seed 综合判定 (cool slate decision box) -->
+  <rect x="402" y="436" width="250" height="92" rx="10" fill="#EDF3F7" stroke="#4D718A" stroke-width="1.7"/>
+  <text x="527" y="464" fill="#2E5470" font-size="18.5" font-weight="700" text-anchor="middle">三 seed 综合判定</text>
+  <text x="527" y="489" fill="#3C4E5B" font-size="14.5" text-anchor="middle">合格 P–P → P</text>
+  <text x="527" y="511" fill="#3C4E5B" font-size="14.5" text-anchor="middle">合格 P–R / R–R → R；否则 F</text>
+
+  <!-- L6: 停止当前探索分支 (muted rose double-border terminal pill) -->
+  <rect x="112" y="586" width="210" height="74" rx="37" fill="#FAF5F5" stroke="#9B6A6A" stroke-width="1.6"/>
+  <rect x="117" y="591" width="200" height="64" rx="32" fill="none" stroke="#B88E8E" stroke-width="1.1"/>
+  <text x="217" y="619" fill="#7A4545" font-size="17.5" font-weight="700" text-anchor="middle">停止当前探索分支</text>
+  <text x="217" y="643" fill="#6B5656" font-size="14" text-anchor="middle">不换 seed 逃避上限</text>
+
+  <!-- L7: R · 局部修复 (muted warm-ivory dashed) -->
+  <rect x="422" y="586" width="210" height="84" rx="10" fill="#FAF6F0" stroke="#99785A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="527" y="614" fill="#7D5A3B" font-size="18.5" font-weight="700" text-anchor="middle">R · 局部修复</text>
+  <text x="527" y="637" fill="#54636E" font-size="14.5" text-anchor="middle">partial diffusion</text>
+  <text x="527" y="658" fill="#54636E" font-size="14.5" text-anchor="middle">完整 AF3 三 seed</text>
+
+  <!-- Left panel arrows -->
+  <polyline points="217,274 217,315" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="322,352 399,352" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="360" y="342" fill="#2E5470" font-size="15.5" font-weight="700" text-anchor="middle">P / R</text>
+  <polyline points="217,386 217,433" fill="none" stroke="#7D5A3B" stroke-width="1.9" marker-end="url(#arr-warm)"/>
+  <text x="232" y="414" fill="#7D5A3B" font-size="15.5" font-weight="700">F</text>
+  <polyline points="527,386 527,433" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+  <polyline points="402,482 325,482" fill="none" stroke="#7D5A3B" stroke-width="1.9" marker-end="url(#arr-warm)"/>
+  <text x="364" y="472" fill="#7D5A3B" font-size="15.5" font-weight="700" text-anchor="middle">F</text>
+  <!-- L4 -> L1 feedback -->
+  <polyline points="112,482 76,482 76,239 109,239" fill="none" stroke="#7D5A3B" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-warm)"/>
+  <!-- L4 -> L6 -->
+  <polyline points="217,528 217,583" fill="none" stroke="#824E4E" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <rect x="152" y="544" width="130" height="22" fill="#F8FAFB"/>
+  <text x="217" y="560" fill="#7A4545" font-size="14" font-weight="600" text-anchor="middle">组合 / 预算耗尽</text>
+  <!-- L5 -> L7 (R) -->
+  <polyline points="527,528 527,583" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="541" y="560" fill="#2E5470" font-size="15.5" font-weight="700">R</text>
+  <!-- L7 -> L5 feedback -->
+  <polyline points="632,628 684,628 684,498 655,498" fill="none" stroke="#4B6170" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr)"/>
+  <!-- L7 -> L4 exhaustion -->
+  <polyline points="422,644 364,644 364,504 325,504" fill="none" stroke="#7D5A3B" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-warm)"/>
+  <text x="368" y="688" fill="#7D5A3B" font-size="14" font-weight="600" text-anchor="middle">局部 R 耗尽 → D</text>
+
+  <!-- Left panel bottom notes -->
+  <text x="382" y="720" fill="#54636E" font-size="14.5" text-anchor="middle">合格支持对：靶核心对齐后的 binder RMSD ≤ 2 Å</text>
+  <text x="382" y="744" fill="#54636E" font-size="14.5" text-anchor="middle">局部 R：最多 100 次 / 连续 10 次无改善</text>
+
+  <!-- ==================== CROSS-STAGE TRANSITION (P) ==================== -->
+  <polyline points="652,468 742,468 742,248 785,248" fill="none" stroke="#325E52" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#arr-sage)"/>
+  <rect x="728" y="346" width="28" height="28" fill="#FFFFFF"/>
+  <text x="742" y="366" fill="#325E52" font-size="18" font-weight="700" text-anchor="middle">P</text>
+
+  <!-- ==================== RIGHT PANEL: 固定热点优化阶段 ==================== -->
+  <rect x="764" y="112" width="792" height="648" rx="14" fill="#F8FAFB" stroke="#CCD6DE" stroke-width="1.5"/>
+  <text x="786" y="148" fill="#325E52" font-size="22" font-weight="700">固定热点优化阶段</text>
+  <text x="1534" y="146" fill="#6B7C88" font-size="16" text-anchor="end">当前子支停止 ≠ 兄弟停止</text>
+
+  <!-- R1: 永久锁定热点 (whisper sage) -->
+  <rect x="788" y="200" width="164" height="96" rx="10" fill="#EFF5F2" stroke="#6B9488" stroke-width="1.8"/>
+  <text x="870" y="232" fill="#325E52" font-size="18" font-weight="700" text-anchor="middle">永久锁定热点</text>
+  <text x="870" y="257" fill="#465D56" font-size="14.5" text-anchor="middle">建立 stage C 计划</text>
+  <text x="870" y="278" fill="#465D56" font-size="14.5" text-anchor="middle">即落盘锁定</text>
+
+  <!-- R2: stage C · 三项评价 -->
+  <rect x="988" y="194" width="492" height="108" rx="10" fill="#FFFFFF" stroke="#5A7A91" stroke-width="1.8"/>
+  <!-- Muted academic 3x3 grid icon (3 models x 3 seeds) -->
+  <g transform="translate(1014, 217)">
+    <rect x="0" y="0" width="16" height="16" rx="2.5" fill="#7D9BB0"/>
+    <rect x="21" y="0" width="16" height="16" rx="2.5" fill="#7D9BB0"/>
+    <rect x="42" y="0" width="16" height="16" rx="2.5" fill="#7D9BB0"/>
+    <rect x="0" y="21" width="16" height="16" rx="2.5" fill="#89A99F"/>
+    <rect x="21" y="21" width="16" height="16" rx="2.5" fill="#89A99F"/>
+    <rect x="42" y="21" width="16" height="16" rx="2.5" fill="#89A99F"/>
+    <rect x="0" y="42" width="16" height="16" rx="2.5" fill="#B5A495"/>
+    <rect x="21" y="42" width="16" height="16" rx="2.5" fill="#B5A495"/>
+    <rect x="42" y="42" width="16" height="16" rx="2.5" fill="#B5A495"/>
+  </g>
+  <text x="1268" y="227" fill="#1E2D38" font-size="20" font-weight="700" text-anchor="middle">stage C · 三项评价</text>
+  <text x="1268" y="255" fill="#4A5C68" font-size="15.5" text-anchor="middle">9 结构 → 36 对正交比较</text>
+  <text x="1268" y="280" fill="#4A5C68" font-size="15.5" text-anchor="middle">Rosetta + 创新性</text>
+
+  <!-- R1 -> R2 -->
+  <polyline points="952,248 985,248" fill="none" stroke="#325E52" stroke-width="2" marker-end="url(#arr-sage)"/>
+
+  <!-- Distribution bus -->
+  <polyline points="1234,302 1234,334" fill="none" stroke="#4B6170" stroke-width="2"/>
+  <polyline points="866,334 1424,334" fill="none" stroke="#4B6170" stroke-width="2"/>
+  <polyline points="866,334 866,361" fill="none" stroke="#325E52" stroke-width="2" marker-end="url(#arr-sage)"/>
+  <polyline points="1052,334 1052,361" fill="none" stroke="#7D5A3B" stroke-width="1.9" marker-end="url(#arr-warm)"/>
+  <polyline points="1248,334 1248,361" fill="none" stroke="#7D5A3B" stroke-width="1.9" marker-end="url(#arr-warm)"/>
+  <polyline points="1424,334 1424,361" fill="none" stroke="#824E4E" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+
+  <!-- R3a: A · 通过 (whisper sage) -->
+  <rect x="788" y="364" width="156" height="84" rx="10" fill="#EFF5F2" stroke="#6B9488" stroke-width="1.9"/>
+  <text x="866" y="394" fill="#325E52" font-size="18" font-weight="700" text-anchor="middle">A · 通过</text>
+  <text x="866" y="417" fill="#465D56" font-size="14" text-anchor="middle">保存候选</text>
+  <text x="866" y="437" fill="#465D56" font-size="14" text-anchor="middle">结束当前子支</text>
+
+  <!-- R3b: B · 局部扩散 (whisper warm-ivory dashed) -->
+  <rect x="964" y="364" width="176" height="84" rx="10" fill="#FAF6F0" stroke="#99785A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="1052" y="394" fill="#7D5A3B" font-size="18" font-weight="700" text-anchor="middle">B · 局部扩散</text>
+  <text x="1052" y="417" fill="#54636E" font-size="14" text-anchor="middle">partial diffusion</text>
+  <text x="1052" y="437" fill="#54636E" font-size="14" text-anchor="middle">新 seed: 2→4→8→8</text>
+
+  <!-- R3c: C · 序列修复 (whisper warm-ivory dashed) -->
+  <rect x="1160" y="364" width="176" height="84" rx="10" fill="#FAF6F0" stroke="#99785A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="1248" y="394" fill="#7D5A3B" font-size="18" font-weight="700" text-anchor="middle">C · 序列修复</text>
+  <text x="1248" y="417" fill="#54636E" font-size="14" text-anchor="middle">SolubleMPNN</text>
+  <text x="1248" y="437" fill="#54636E" font-size="14" text-anchor="middle">按样本数生成；默认 1</text>
+
+  <!-- R3d: 停止 (muted rose double-border pill) -->
+  <rect x="1356" y="364" width="136" height="84" rx="42" fill="#FAF5F5" stroke="#9B6A6A" stroke-width="1.6"/>
+  <rect x="1361" y="369" width="126" height="74" rx="37" fill="none" stroke="#B88E8E" stroke-width="1.1"/>
+  <text x="1424" y="394" fill="#7A4545" font-size="18" font-weight="700" text-anchor="middle">停止</text>
+  <text x="1424" y="417" fill="#6B5656" font-size="13.5" text-anchor="middle">超出可救范围</text>
+  <text x="1424" y="437" fill="#6B5656" font-size="13.5" text-anchor="middle">或无适用修复</text>
+
+  <!-- Merge B & C into R4 -->
+  <polyline points="1052,448 1052,476 1248,476 1248,448" fill="none" stroke="#4B6170" stroke-width="2"/>
+  <polyline points="1192,476 1192,503" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- R4: 每个 B/C 子代：完整 AF3 -->
+  <rect x="1016" y="506" width="352" height="84" rx="10" fill="#F2F6F9" stroke="#5A7A91" stroke-width="1.7"/>
+  <text x="1192" y="534" fill="#1E2D38" font-size="18.5" font-weight="700" text-anchor="middle">每个 B/C 子代：完整 AF3</text>
+  <text x="1192" y="558" fill="#54636E" font-size="14" text-anchor="middle">701 + 702 + 703，逐一做复合物与独立单体</text>
+  <text x="1192" y="579" fill="#54636E" font-size="14" text-anchor="middle">首个 seed 失败也不提前截断</text>
+
+  <!-- R4 -> R2 feedback (P：重评 stage C) -->
+  <polyline points="1368,548 1524,548 1524,248 1483,248" fill="none" stroke="#325E52" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arr-sage)"/>
+  <text x="1446" y="538" fill="#325E52" font-size="14.5" font-weight="700" text-anchor="middle">P：重评 stage C</text>
+
+  <!-- R5: 结束当前子支 (muted rose double-border pill) -->
+  <rect x="792" y="646" width="164" height="72" rx="36" fill="#FAF5F5" stroke="#9B6A6A" stroke-width="1.6"/>
+  <rect x="797" y="651" width="154" height="62" rx="31" fill="none" stroke="#B88E8E" stroke-width="1.1"/>
+  <text x="874" y="679" fill="#7A4545" font-size="17.5" font-weight="700" text-anchor="middle">结束当前子支</text>
+  <text x="874" y="703" fill="#6B5656" font-size="14.5" text-anchor="middle">F 不转 D</text>
+
+  <!-- R6: R · 局部修复 (whisper warm-ivory dashed) -->
+  <rect x="1144" y="646" width="216" height="72" rx="10" fill="#FAF6F0" stroke="#99785A" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="1252" y="678" fill="#7D5A3B" font-size="18" font-weight="700" text-anchor="middle">R · 局部修复</text>
+  <text x="1252" y="703" fill="#54636E" font-size="14.5" text-anchor="middle">同一尝试，完整三 seed</text>
+
+  <!-- R4 -> R5 (F) -->
+  <polyline points="1016,548 874,548 874,643" fill="none" stroke="#824E4E" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#arr-rose)"/>
+  <text x="890" y="598" fill="#7A4545" font-size="15.5" font-weight="700">F</text>
+
+  <!-- R4 -> R6 (R) -->
+  <polyline points="1252,590 1252,643" fill="none" stroke="#4B6170" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1268" y="622" fill="#2E5470" font-size="15.5" font-weight="700">R</text>
+
+  <!-- R6 -> R4 feedback -->
+  <polyline points="1360,682 1412,682 1412,570 1371,570" fill="none" stroke="#4B6170" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr)"/>
+
+  <!-- R6 -> R5 exhaustion -->
+  <polyline points="1144,682 959,682" fill="none" stroke="#824E4E" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <text x="1052" y="672" fill="#7A4545" font-size="14" font-weight="600" text-anchor="middle">局部 R 耗尽</text>
+
+  <!-- ==================== BOTTOM SHARED BUDGET BAR ==================== -->
+  <rect x="44" y="784" width="1512" height="118" rx="12" fill="#F4F6F8" stroke="#CCD6DE" stroke-width="1.5"/>
+  <line x1="890" y1="802" x2="890" y2="884" stroke="#D2DBE2" stroke-width="1.2"/>
+
+  <text x="74" y="818" fill="#1E2D38" font-size="20" font-weight="700">同一初始 seed 的优化谱系共享预算</text>
+  <text x="74" y="850" fill="#3B4C58" font-size="16.5">1 个 B/C 子代及其 R 链 = 1 次有效优化尝试</text>
+  <text x="74" y="878" fill="#54636E" font-size="15.5">F 立即结算；P 等 stage C 结果。初次 stage C 仅建立基线。</text>
+
+  <text x="924" y="818" fill="#7A4545" font-size="21" font-weight="700">100 次有效尝试</text>
+  <text x="924" y="850" fill="#3B4C58" font-size="17" font-weight="700">或连续 10 次无改善 → 停止该谱系新任务</text>
+  <text x="924" y="878" fill="#54636E" font-size="15.5">技术缺测 / BLOCKED：补齐证据，不当作科学 F。</text>
+
+  <!-- Footer -->
+  <text x="44" y="936" fill="#647480" font-size="15.5">P = 通过；R = 局部可修复；F = 科学失败。</text>
+</svg>
