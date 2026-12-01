@@ -18,8 +18,8 @@ type: article
 
 随后，我们在天然结构中筛查这些候选片区，剔除包埋位点、候选 N-糖基化位点及已解析糖链周边的位阻区域，以及临近坐标边界或需修复侧链的位点。已知接触位点另以受体孤立态与复合态的溶剂可及面积变化及 FoldX 界面突变计算复核；数据缺失区域保留缺测标记，不作外推。具体过滤阈值见表 2。结合界面先验与局部几何，最终确立两组互补热点池：主入口 Site A 位于双域肘部的天然配体接触区并获 7OPB 支持，首轮导航热点为 I102、Y212、K214，候选池含 L100、I102、G103、K158、Y212 与 K214；备用入口 Site B 位于 V138 邻域，候选池为 R140、Y224 与 Y225，提供另一条接近路径。
 
-<figure style="margin:1.75rem 0;">
-  <img src="/images/il7ra-minibinder/fig1-target-hotspots.svg" alt="图 1 IL-7Rα 靶标构建体与候选热点" width="1450" height="938" loading="lazy" style="display:block;margin:0 auto;width:100%;height:auto;border:1px solid #e2e8f0;padding:4px;background:#ffffff;">
+<figure class="paper-figure">
+  <img src="/images/il7ra-minibinder/fig1-target-hotspots.svg" alt="图 1 IL-7Rα 靶标构建体与候选热点" width="1450" height="938" loading="lazy">
   <figcaption>图 1　IL-7Rα 靶标构建体与候选热点区域。两视角基于 AlphaFold canonical v6 计算构建体的 Cα 坐标绘制并标注 UniProt 全长编号；浅灰虚线示柔性末端，空心圆点示序列模体候选 N-糖基化位点，图中未建模糖链；底部标尺标示 PDB: 3DI3 链 B 第 37 至 229 位的参考对齐核心。</figcaption>
 </figure>
 
@@ -41,36 +41,36 @@ type: article
 
 对照表 1 判据，三项指标均达标的候选予以保留；有局部缺陷但可改进的候选，按具体问题分别用部分扩散局部精修或 SolubleMPNN 修复表面序列，生成的子代须重新通过完整三种子 AlphaFold 3 验证，才能再次进入多模型复核<sup><a href="#ref-9">[9]</a></sup>；跨模型姿态分歧过大的分支则直接终止。同一初始生成谱系共享尝试次数和连续无改善停止预算，技术性缺测单独补齐证据，不计为科学失败。图 2 标示的初始种子配额与尝试上限均属该版策略参数，并非已经完成的实际计算量。
 
-<figure style="margin:1.75rem 0;">
-  <img src="/images/il7ra-minibinder/fig2-workflow.svg" alt="图 2 热点探索与固定热点优化双环计算工作流" width="1600" height="960" loading="lazy" style="display:block;margin:0 auto;width:100%;height:auto;border:1px solid #e2e8f0;padding:4px;background:#ffffff;">
+<figure class="paper-figure">
+  <img src="/images/il7ra-minibinder/fig2-workflow.svg" alt="图 2 热点探索与固定热点优化双环计算工作流" width="1600" height="960" loading="lazy">
   <figcaption>图 2　热点探索与固定热点优化双环计算工作流。左侧展示基于 RFD4 生成、分阶段 AlphaFold 3 复折叠、局部扩散修复与同表面换热点的探索环路；右侧展示热点锁定后的多模型正交评价与局部优化闭环。图内配额与尝试上限均为策略参数，不代表已完成的计算量。</figcaption>
 </figure>
 
-<div class="not-prose" style="margin:1.5rem 0;">
-  <p style="margin:0 0 0.5rem;font-size:0.9375rem;font-weight:700;color:#0f172a;">表 1　固定热点验证阶段的核心判据与终止条件</p>
-  <table style="width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
+<div class="paper-table-wrap">
+  <p class="paper-table-title">表 1　固定热点验证阶段的核心判据与终止条件</p>
+  <table class="paper-table">
     <thead>
       <tr>
-        <th style="text-align:left;padding:0.5rem 0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:20%;">评价维度</th>
-        <th style="text-align:left;padding:0.5rem 0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:39%;">高质量候选判据</th>
-        <th style="text-align:left;padding:0.5rem 0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:41%;">终止与优化分流原则</th>
+        <th style="width:20%;">评价维度</th>
+        <th style="width:39%;">高质量候选判据</th>
+        <th style="width:41%;">终止与优化分流原则</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">跨模型姿态共识</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">三模型九结构 36 对比较中，最大靶标对齐 Cα RMSD &lt; 2.0 Å，最小界面接触 IoU ≥ 0.65</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">单对 RMSD 超过 4.0 Å 即超出修复范围；至少两个同编号种子跨模型分歧超过 4.0 Å 则终止</td>
+        <td>跨模型姿态共识</td>
+        <td>三模型九结构 36 对比较中，最大靶标对齐 Cα RMSD &lt; 2.0 Å，最小界面接触 IoU ≥ 0.65</td>
+        <td>单对 RMSD 超过 4.0 Å 即超出修复范围；至少两个同编号种子跨模型分歧超过 4.0 Å 则终止</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">静态界面与表面性质</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">基于 ref2015 计算 dG_separated &lt; −35 REU，SAP ≤ 60，δBUN ≤ 20</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">未达高质量门槛且未触发高分歧终止者，综合姿态、能量与表面指标进入局部扩散、序列修复或停止</td>
+        <td>静态界面与表面性质</td>
+        <td>基于 ref2015 计算 dG_separated &lt; −35 REU，SAP ≤ 60，δBUN ≤ 20</td>
+        <td>未达高质量门槛且未触发高分歧终止者，综合姿态、能量与表面指标进入局部扩散、序列修复或停止</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;">冻结参考库新颖性</td>
-        <td style="padding:0.5rem;vertical-align:top;">通过冻结参考库计算审查</td>
-        <td style="padding:0.5rem;vertical-align:top;">以覆盖率 ≥ 80% 且序列一致性 &gt; 70% 为阻断条件之一，同步核查设计谱系</td>
+        <td>冻结参考库新颖性</td>
+        <td>通过冻结参考库计算审查</td>
+        <td>以覆盖率 ≥ 80% 且序列一致性 &gt; 70% 为阻断条件之一，同步核查设计谱系</td>
       </tr>
     </tbody>
   </table>
@@ -84,48 +84,48 @@ type: article
 
 表面重设计用 SolubleMPNN 在固定骨架上做约束采样，保护结合界面、疏水核心与低置信位点<sup><a href="#ref-9">[9]</a></sup>。可编辑表面位点需同时满足远离靶标界面、游离态与结合态均有足够溶剂暴露以及局部预测置信度达标等要求，定量标准见表 2。所有新变体统一用新版靶标多序列比对跑三种子 ESMFold2；只有双向 ipSAE 中位数达到对应榜单前列门槛，才补齐 OpenDDE、Protenix v2、PyRosetta 静态界面指标及冻结参考库新颖性全套证据。复核达标的变体予以保留，其余分支记录结果后终止。
 
-<figure style="margin:1.75rem 0;">
-  <img src="/images/il7ra-minibinder/fig3-post-optimization.svg" alt="图 3 候选后优化与多模型证据复核流程" width="1510" height="810" loading="lazy" style="display:block;margin:0 auto;width:100%;height:auto;border:1px solid #e2e8f0;padding:4px;background:#ffffff;">
+<figure class="paper-figure">
+  <img src="/images/il7ra-minibinder/fig3-post-optimization.svg" alt="图 3 候选后优化与多模型证据复核流程" width="1510" height="810" loading="lazy">
   <figcaption>图 3　候选后优化与多模型证据复核流程。左侧与右侧分别示通过亲本与历史未通过亲本的入选路径，经 SolubleMPNN 约束表面重设计与三种子 ESMFold2 排序分流后，仅对达标变体补齐三模型九结构、PyRosetta 静态界面评分及新颖性复核。</figcaption>
 </figure>
 
-<div class="not-prose" style="margin:1.5rem 0;">
-  <p style="margin:0 0 0.5rem;font-size:0.9375rem;font-weight:700;color:#0f172a;">表 2　靶点表面筛查与候选后评价关键定量参数</p>
-  <table style="width:100%;max-width:100%;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:0.875rem;line-height:1.6;color:#334155;border-top:1.5px solid #0f172a;border-bottom:1.5px solid #0f172a;">
+<div class="paper-table-wrap">
+  <p class="paper-table-title">表 2　靶点表面筛查与候选后评价关键定量参数</p>
+  <table class="paper-table">
     <thead>
       <tr>
-        <th style="text-align:left;padding:0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:19%;">分析阶段</th>
-        <th style="text-align:left;padding:0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:22%;">评估项目</th>
-        <th style="text-align:left;padding:0.5rem;font-weight:700;color:#0f172a;border-bottom:1px solid #0f172a;width:59%;">定量标准与处理方式</th>
+        <th style="width:19%;">分析阶段</th>
+        <th style="width:22%;">评估项目</th>
+        <th style="width:59%;">定量标准与处理方式</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td rowspan="2" style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">靶点表面筛查</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">多方法表面聚类</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">ISPRED4、ScanNet 与 MaSIF-site 各自相对前 20%，按约 12 Å 的 Cα 邻域聚类</td>
+        <td rowspan="2">靶点表面筛查</td>
+        <td>多方法表面聚类</td>
+        <td>ISPRED4、ScanNet 与 MaSIF-site 各自相对前 20%，按约 12 Å 的 Cα 邻域聚类</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">暴露度与位阻过滤</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">过滤天然 SASA &lt; 20 Å²、距糖基化锚点或已解析糖链约 12 Å 内及边界待修位点；结合 ΔASA 与 FoldX 复核已知接触</td>
+        <td>暴露度与位阻过滤</td>
+        <td>过滤天然 SASA &lt; 20 Å²、距糖基化锚点或已解析糖链约 12 Å 内及边界待修位点；结合 ΔASA 与 FoldX 复核已知接触</td>
       </tr>
       <tr>
-        <td rowspan="3" style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">后评价体检</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">游离与结合态构象偏移</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">游离态与结合态结合蛋白 Cα RMSD &gt; 1.5 Å 标记待复核</td>
+        <td rowspan="3">后评价体检</td>
+        <td>游离与结合态构象偏移</td>
+        <td>游离态与结合态结合蛋白 Cα RMSD &gt; 1.5 Å 标记待复核</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">表面可编辑位点</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">距靶标 ≥ 8 Å；游离态与结合态相对 SASA 均 ≥ 0.25；游离态与结合态 Cα pLDDT 均 ≥ 70</td>
+        <td>表面可编辑位点</td>
+        <td>距靶标 ≥ 8 Å；游离态与结合态相对 SASA 均 ≥ 0.25；游离态与结合态 Cα pLDDT 均 ≥ 70</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">大疏水斑块判定</td>
-        <td style="padding:0.5rem;vertical-align:top;border-bottom:1px solid #e2e8f0;">至少 2 个残基，且游离态非极性侧链暴露面积 ≥ 60 Å²</td>
+        <td>大疏水斑块判定</td>
+        <td>至少 2 个残基，且游离态非极性侧链暴露面积 ≥ 60 Å²</td>
       </tr>
       <tr>
-        <td style="padding:0.5rem;vertical-align:top;">后优化排序</td>
-        <td style="padding:0.5rem;vertical-align:top;">靶标多序列比对版本</td>
-        <td style="padding:0.5rem;vertical-align:top;">新版 1,022 条靶标 MSA 用于通过亲本与全部新生成变体；历史未补齐亲本沿用 316 条旧 MSA 并标注来源</td>
+        <td>后优化排序</td>
+        <td>靶标多序列比对版本</td>
+        <td>新版 1,022 条靶标 MSA 用于通过亲本与全部新生成变体；历史未补齐亲本沿用 316 条旧 MSA 并标注来源</td>
       </tr>
     </tbody>
   </table>
@@ -143,20 +143,20 @@ type: article
 
 ## 参考文献
 
-<ol style="list-style:none;padding-left:0;margin:0;font-size:0.9rem;line-height:1.7;color:#475569;">
-  <li id="ref-1" style="margin-bottom:0.4rem;">[1] 长江杯 2026 全球 AI 蛋白质设计挑战赛官网与赛题. <a href="https://aiprotein.sjtu.edu.cn/?lang=en">https://aiprotein.sjtu.edu.cn/?lang=en</a></li>
-  <li id="ref-2" style="margin-bottom:0.4rem;">[2] UniProtKB P16871: Human IL-7Rα (CD127). <a href="https://www.uniprot.org/uniprotkb/P16871/entry">https://www.uniprot.org/uniprotkb/P16871/entry</a></li>
-  <li id="ref-3" style="margin-bottom:0.4rem;">[3] RCSB PDB 3DI3: Human IL-7 / IL-7Rα complex. <a href="https://www.rcsb.org/structure/3DI3">https://www.rcsb.org/structure/3DI3</a></li>
-  <li id="ref-4" style="margin-bottom:0.4rem;">[4] AlphaFold Protein Structure Database: P16871 (Canonical v6). <a href="https://alphafold.ebi.ac.uk/entry/P16871">https://alphafold.ebi.ac.uk/entry/P16871</a></li>
-  <li id="ref-5" style="margin-bottom:0.4rem;">[5] RFD4-Proteina. <a href="https://rfd4-proteina.org/">https://rfd4-proteina.org/</a></li>
-  <li id="ref-6" style="margin-bottom:0.4rem;">[6] AlphaFold 3. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07487-w">https://doi.org/10.1038/s41586-024-07487-w</a></li>
-  <li id="ref-7" style="margin-bottom:0.4rem;">[7] ESMFold2、Protenix v2 与 OpenDDE 技术补充. <a href="https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf">https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf</a></li>
-  <li id="ref-8" style="margin-bottom:0.4rem;">[8] Rosetta InterfaceAnalyzer Documentation. <a href="https://docs.rosettacommons.org/docs/latest/application_documentation/analysis/interface-analyzer">https://docs.rosettacommons.org/docs/latest/application_documentation/analysis/interface-analyzer</a></li>
-  <li id="ref-9" style="margin-bottom:0.4rem;">[9] SolubleMPNN. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07601-y">https://doi.org/10.1038/s41586-024-07601-y</a></li>
-  <li id="ref-10" style="margin-bottom:0.4rem;">[10] ipSAE (Dunbrack Lab). <a href="https://github.com/DunbrackLab/IPSAE">https://github.com/DunbrackLab/IPSAE</a></li>
-  <li id="ref-11" style="margin-bottom:0.4rem;">[11] RCSB PDB 7OPB: IL-7Rα 与已发表 minibinder 实验复合物. <a href="https://www.rcsb.org/structure/7OPB">https://www.rcsb.org/structure/7OPB</a></li>
-  <li id="ref-12" style="margin-bottom:0.4rem;">[12] IL-7Rα 结合面设计研究. <i>Advanced Science</i>. <a href="https://doi.org/10.1002/advs.202502015">https://doi.org/10.1002/advs.202502015</a></li>
-  <li id="ref-13" style="margin-bottom:0.4rem;">[13] ISPRED4. <i>Bioinformatics</i>. <a href="https://academic.oup.com/bioinformatics/article/33/11/1656/2953248">https://academic.oup.com/bioinformatics/article/33/11/1656/2953248</a></li>
-  <li id="ref-14" style="margin-bottom:0.4rem;">[14] ScanNet. <i>Nature Methods</i>. <a href="https://doi.org/10.1038/s41592-022-01490-7">https://doi.org/10.1038/s41592-022-01490-7</a></li>
-  <li id="ref-15" style="margin-bottom:0.4rem;">[15] MaSIF. <i>Nature Methods</i>. <a href="https://doi.org/10.1038/s41592-019-0666-6">https://doi.org/10.1038/s41592-019-0666-6</a></li>
+<ol class="paper-refs">
+  <li id="ref-1">[1] 长江杯 2026 全球 AI 蛋白质设计挑战赛官网与赛题. <a href="https://aiprotein.sjtu.edu.cn/?lang=en">https://aiprotein.sjtu.edu.cn/?lang=en</a></li>
+  <li id="ref-2">[2] UniProtKB P16871: Human IL-7Rα (CD127). <a href="https://www.uniprot.org/uniprotkb/P16871/entry">https://www.uniprot.org/uniprotkb/P16871/entry</a></li>
+  <li id="ref-3">[3] RCSB PDB 3DI3: Human IL-7 / IL-7Rα complex. <a href="https://www.rcsb.org/structure/3DI3">https://www.rcsb.org/structure/3DI3</a></li>
+  <li id="ref-4">[4] AlphaFold Protein Structure Database: P16871 (Canonical v6). <a href="https://alphafold.ebi.ac.uk/entry/P16871">https://alphafold.ebi.ac.uk/entry/P16871</a></li>
+  <li id="ref-5">[5] RFD4-Proteina. <a href="https://rfd4-proteina.org/">https://rfd4-proteina.org/</a></li>
+  <li id="ref-6">[6] AlphaFold 3. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07487-w">https://doi.org/10.1038/s41586-024-07487-w</a></li>
+  <li id="ref-7">[7] ESMFold2、Protenix v2 与 OpenDDE 技术补充. <a href="https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf">https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf</a></li>
+  <li id="ref-8">[8] Rosetta InterfaceAnalyzer Documentation. <a href="https://docs.rosettacommons.org/docs/latest/application_documentation/analysis/interface-analyzer">https://docs.rosettacommons.org/docs/latest/application_documentation/analysis/interface-analyzer</a></li>
+  <li id="ref-9">[9] SolubleMPNN. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07601-y">https://doi.org/10.1038/s41586-024-07601-y</a></li>
+  <li id="ref-10">[10] ipSAE (Dunbrack Lab). <a href="https://github.com/DunbrackLab/IPSAE">https://github.com/DunbrackLab/IPSAE</a></li>
+  <li id="ref-11">[11] RCSB PDB 7OPB: IL-7Rα 与已发表 minibinder 实验复合物. <a href="https://www.rcsb.org/structure/7OPB">https://www.rcsb.org/structure/7OPB</a></li>
+  <li id="ref-12">[12] IL-7Rα 结合面设计研究. <i>Advanced Science</i>. <a href="https://doi.org/10.1002/advs.202502015">https://doi.org/10.1002/advs.202502015</a></li>
+  <li id="ref-13">[13] ISPRED4. <i>Bioinformatics</i>. <a href="https://academic.oup.com/bioinformatics/article/33/11/1656/2953248">https://academic.oup.com/bioinformatics/article/33/11/1656/2953248</a></li>
+  <li id="ref-14">[14] ScanNet. <i>Nature Methods</i>. <a href="https://doi.org/10.1038/s41592-022-01490-7">https://doi.org/10.1038/s41592-022-01490-7</a></li>
+  <li id="ref-15">[15] MaSIF. <i>Nature Methods</i>. <a href="https://doi.org/10.1038/s41592-019-0666-6">https://doi.org/10.1038/s41592-019-0666-6</a></li>
 </ol>
